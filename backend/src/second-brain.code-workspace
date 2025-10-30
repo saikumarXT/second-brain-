@@ -1,0 +1,15 @@
+{
+	"folders": [
+		{
+			"name": "second-brain",
+			"path": "../.."
+		},
+		{
+			"name": "brianly-frontend",
+			"path": "../../../brianly-frontend"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "second-brain"
+	}
+}
