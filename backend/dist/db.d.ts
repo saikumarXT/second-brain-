@@ -1,35 +1,33 @@
 import { Schema } from "mongoose";
 import mongoose from "mongoose";
 export declare const userModel: mongoose.Model<{
-    userName: string[];
-    password: string[];
+    userName?: string | null;
+    password?: string | null;
 }, {}, {}, {}, mongoose.Document<unknown, {}, {
-    userName: string[];
-    password: string[];
+    userName?: string | null;
+    password?: string | null;
 }, {}, mongoose.DefaultSchemaOptions> & {
-    userName: string[];
-    password: string[];
+    userName?: string | null;
+    password?: string | null;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
     __v: number;
 }, Schema<any, mongoose.Model<any, any, any, any, any, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, {
-    userName: string[];
-    password: string[];
+    userName?: string | null;
+    password?: string | null;
 }, mongoose.Document<unknown, {}, mongoose.FlatRecord<{
-    userName: string[];
-    password: string[];
+    userName?: string | null;
+    password?: string | null;
 }>, {}, mongoose.ResolveSchemaOptions<mongoose.DefaultSchemaOptions>> & mongoose.FlatRecord<{
-    userName: string[];
-    password: string[];
+    userName?: string | null;
+    password?: string | null;
 }> & {
     _id: mongoose.Types.ObjectId;
 } & {
     __v: number;
 }>>;
 export declare const contentModel: mongoose.Model<{
-    link: unknown[];
-    title: unknown[];
     tags: mongoose.Types.DocumentArray<{
         prototype?: unknown;
         cacheHexString?: unknown;
@@ -55,10 +53,11 @@ export declare const contentModel: mongoose.Model<{
         createFromBase64?: any;
         isValid?: any;
     }>;
+    type?: unknown;
+    title?: unknown;
+    link?: unknown;
     userId?: unknown;
 }, {}, {}, {}, mongoose.Document<unknown, {}, {
-    link: unknown[];
-    title: unknown[];
     tags: mongoose.Types.DocumentArray<{
         prototype?: unknown;
         cacheHexString?: unknown;
@@ -84,10 +83,11 @@ export declare const contentModel: mongoose.Model<{
         createFromBase64?: any;
         isValid?: any;
     }>;
+    type?: unknown;
+    title?: unknown;
+    link?: unknown;
     userId?: unknown;
 }, {}, mongoose.DefaultSchemaOptions> & {
-    link: unknown[];
-    title: unknown[];
     tags: mongoose.Types.DocumentArray<{
         prototype?: unknown;
         cacheHexString?: unknown;
@@ -113,14 +113,15 @@ export declare const contentModel: mongoose.Model<{
         createFromBase64?: any;
         isValid?: any;
     }>;
+    type?: unknown;
+    title?: unknown;
+    link?: unknown;
     userId?: unknown;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
     __v: number;
 }, Schema<any, mongoose.Model<any, any, any, any, any, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, {
-    link: string[];
-    title: string[];
     tags: {
         prototype?: mongoose.Types.ObjectId | null;
         cacheHexString?: unknown;
@@ -130,6 +131,9 @@ export declare const contentModel: mongoose.Model<{
         createFromBase64?: {} | null;
         isValid?: {} | null;
     }[];
+    type?: string | null;
+    title?: string | null;
+    link?: string | null;
     userId?: {
         prototype?: mongoose.Types.ObjectId | null;
         cacheHexString?: unknown;
@@ -140,8 +144,6 @@ export declare const contentModel: mongoose.Model<{
         isValid?: {} | null;
     } | null;
 }, mongoose.Document<unknown, {}, mongoose.FlatRecord<{
-    link: string[];
-    title: string[];
     tags: {
         prototype?: mongoose.Types.ObjectId | null;
         cacheHexString?: unknown;
@@ -151,6 +153,9 @@ export declare const contentModel: mongoose.Model<{
         createFromBase64?: {} | null;
         isValid?: {} | null;
     }[];
+    type?: string | null;
+    title?: string | null;
+    link?: string | null;
     userId?: {
         prototype?: mongoose.Types.ObjectId | null;
         cacheHexString?: unknown;
@@ -161,8 +166,6 @@ export declare const contentModel: mongoose.Model<{
         isValid?: {} | null;
     } | null;
 }>, {}, mongoose.ResolveSchemaOptions<mongoose.DefaultSchemaOptions>> & mongoose.FlatRecord<{
-    link: string[];
-    title: string[];
     tags: {
         prototype?: mongoose.Types.ObjectId | null;
         cacheHexString?: unknown;
@@ -172,6 +175,9 @@ export declare const contentModel: mongoose.Model<{
         createFromBase64?: {} | null;
         isValid?: {} | null;
     }[];
+    type?: string | null;
+    title?: string | null;
+    link?: string | null;
     userId?: {
         prototype?: mongoose.Types.ObjectId | null;
         cacheHexString?: unknown;
@@ -187,7 +193,7 @@ export declare const contentModel: mongoose.Model<{
     __v: number;
 }>>;
 export declare const linksModel: mongoose.Model<{
-    userId?: {
+    userId: {
         prototype?: mongoose.Types.ObjectId | null;
         cacheHexString?: unknown;
         generate?: {} | null;
@@ -195,10 +201,10 @@ export declare const linksModel: mongoose.Model<{
         createFromHexString?: {} | null;
         createFromBase64?: {} | null;
         isValid?: {} | null;
-    } | null;
-    url?: string | null;
+    };
+    hash?: string | null;
 }, {}, {}, {}, mongoose.Document<unknown, {}, {
-    userId?: {
+    userId: {
         prototype?: mongoose.Types.ObjectId | null;
         cacheHexString?: unknown;
         generate?: {} | null;
@@ -206,10 +212,10 @@ export declare const linksModel: mongoose.Model<{
         createFromHexString?: {} | null;
         createFromBase64?: {} | null;
         isValid?: {} | null;
-    } | null;
-    url?: string | null;
+    };
+    hash?: string | null;
 }, {}, mongoose.DefaultSchemaOptions> & {
-    userId?: {
+    userId: {
         prototype?: mongoose.Types.ObjectId | null;
         cacheHexString?: unknown;
         generate?: {} | null;
@@ -217,14 +223,14 @@ export declare const linksModel: mongoose.Model<{
         createFromHexString?: {} | null;
         createFromBase64?: {} | null;
         isValid?: {} | null;
-    } | null;
-    url?: string | null;
+    };
+    hash?: string | null;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
     __v: number;
 }, Schema<any, mongoose.Model<any, any, any, any, any, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, {
-    userId?: {
+    userId: {
         prototype?: mongoose.Types.ObjectId | null;
         cacheHexString?: unknown;
         generate?: {} | null;
@@ -232,10 +238,10 @@ export declare const linksModel: mongoose.Model<{
         createFromHexString?: {} | null;
         createFromBase64?: {} | null;
         isValid?: {} | null;
-    } | null;
-    url?: string | null;
+    };
+    hash?: string | null;
 }, mongoose.Document<unknown, {}, mongoose.FlatRecord<{
-    userId?: {
+    userId: {
         prototype?: mongoose.Types.ObjectId | null;
         cacheHexString?: unknown;
         generate?: {} | null;
@@ -243,10 +249,10 @@ export declare const linksModel: mongoose.Model<{
         createFromHexString?: {} | null;
         createFromBase64?: {} | null;
         isValid?: {} | null;
-    } | null;
-    url?: string | null;
+    };
+    hash?: string | null;
 }>, {}, mongoose.ResolveSchemaOptions<mongoose.DefaultSchemaOptions>> & mongoose.FlatRecord<{
-    userId?: {
+    userId: {
         prototype?: mongoose.Types.ObjectId | null;
         cacheHexString?: unknown;
         generate?: {} | null;
@@ -254,101 +260,53 @@ export declare const linksModel: mongoose.Model<{
         createFromHexString?: {} | null;
         createFromBase64?: {} | null;
         isValid?: {} | null;
-    } | null;
-    url?: string | null;
+    };
+    hash?: string | null;
 }> & {
     _id: mongoose.Types.ObjectId;
 } & {
     __v: number;
 }>>;
 export declare const tagsModel: mongoose.Model<{
-    tag: unknown[];
-    creatorId: mongoose.Types.DocumentArray<{
-        prototype?: unknown;
+    tag?: string | null;
+    creatorId?: {
+        prototype?: mongoose.Types.ObjectId | null;
         cacheHexString?: unknown;
-        generate?: any;
-        createFromTime?: any;
-        createFromHexString?: any;
-        createFromBase64?: any;
-        isValid?: any;
-    }, mongoose.Types.Subdocument<mongoose.mongo.BSON.ObjectId, any, {
-        prototype?: unknown;
-        cacheHexString?: unknown;
-        generate?: any;
-        createFromTime?: any;
-        createFromHexString?: any;
-        createFromBase64?: any;
-        isValid?: any;
-    }> & {
-        prototype?: unknown;
-        cacheHexString?: unknown;
-        generate?: any;
-        createFromTime?: any;
-        createFromHexString?: any;
-        createFromBase64?: any;
-        isValid?: any;
-    }>;
+        generate?: {} | null;
+        createFromTime?: {} | null;
+        createFromHexString?: {} | null;
+        createFromBase64?: {} | null;
+        isValid?: {} | null;
+    } | null;
 }, {}, {}, {}, mongoose.Document<unknown, {}, {
-    tag: unknown[];
-    creatorId: mongoose.Types.DocumentArray<{
-        prototype?: unknown;
+    tag?: string | null;
+    creatorId?: {
+        prototype?: mongoose.Types.ObjectId | null;
         cacheHexString?: unknown;
-        generate?: any;
-        createFromTime?: any;
-        createFromHexString?: any;
-        createFromBase64?: any;
-        isValid?: any;
-    }, mongoose.Types.Subdocument<mongoose.mongo.BSON.ObjectId, any, {
-        prototype?: unknown;
-        cacheHexString?: unknown;
-        generate?: any;
-        createFromTime?: any;
-        createFromHexString?: any;
-        createFromBase64?: any;
-        isValid?: any;
-    }> & {
-        prototype?: unknown;
-        cacheHexString?: unknown;
-        generate?: any;
-        createFromTime?: any;
-        createFromHexString?: any;
-        createFromBase64?: any;
-        isValid?: any;
-    }>;
+        generate?: {} | null;
+        createFromTime?: {} | null;
+        createFromHexString?: {} | null;
+        createFromBase64?: {} | null;
+        isValid?: {} | null;
+    } | null;
 }, {}, mongoose.DefaultSchemaOptions> & {
-    tag: unknown[];
-    creatorId: mongoose.Types.DocumentArray<{
-        prototype?: unknown;
+    tag?: string | null;
+    creatorId?: {
+        prototype?: mongoose.Types.ObjectId | null;
         cacheHexString?: unknown;
-        generate?: any;
-        createFromTime?: any;
-        createFromHexString?: any;
-        createFromBase64?: any;
-        isValid?: any;
-    }, mongoose.Types.Subdocument<mongoose.mongo.BSON.ObjectId, any, {
-        prototype?: unknown;
-        cacheHexString?: unknown;
-        generate?: any;
-        createFromTime?: any;
-        createFromHexString?: any;
-        createFromBase64?: any;
-        isValid?: any;
-    }> & {
-        prototype?: unknown;
-        cacheHexString?: unknown;
-        generate?: any;
-        createFromTime?: any;
-        createFromHexString?: any;
-        createFromBase64?: any;
-        isValid?: any;
-    }>;
+        generate?: {} | null;
+        createFromTime?: {} | null;
+        createFromHexString?: {} | null;
+        createFromBase64?: {} | null;
+        isValid?: {} | null;
+    } | null;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
     __v: number;
 }, Schema<any, mongoose.Model<any, any, any, any, any, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, {
-    tag: string[];
-    creatorId: {
+    tag?: string | null;
+    creatorId?: {
         prototype?: mongoose.Types.ObjectId | null;
         cacheHexString?: unknown;
         generate?: {} | null;
@@ -356,10 +314,10 @@ export declare const tagsModel: mongoose.Model<{
         createFromHexString?: {} | null;
         createFromBase64?: {} | null;
         isValid?: {} | null;
-    }[];
+    } | null;
 }, mongoose.Document<unknown, {}, mongoose.FlatRecord<{
-    tag: string[];
-    creatorId: {
+    tag?: string | null;
+    creatorId?: {
         prototype?: mongoose.Types.ObjectId | null;
         cacheHexString?: unknown;
         generate?: {} | null;
@@ -367,10 +325,10 @@ export declare const tagsModel: mongoose.Model<{
         createFromHexString?: {} | null;
         createFromBase64?: {} | null;
         isValid?: {} | null;
-    }[];
+    } | null;
 }>, {}, mongoose.ResolveSchemaOptions<mongoose.DefaultSchemaOptions>> & mongoose.FlatRecord<{
-    tag: string[];
-    creatorId: {
+    tag?: string | null;
+    creatorId?: {
         prototype?: mongoose.Types.ObjectId | null;
         cacheHexString?: unknown;
         generate?: {} | null;
@@ -378,7 +336,7 @@ export declare const tagsModel: mongoose.Model<{
         createFromHexString?: {} | null;
         createFromBase64?: {} | null;
         isValid?: {} | null;
-    }[];
+    } | null;
 }> & {
     _id: mongoose.Types.ObjectId;
 } & {

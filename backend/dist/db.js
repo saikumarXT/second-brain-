@@ -2,25 +2,23 @@ import { Schema, model } from "mongoose";
 import mongoose from "mongoose";
 const objectId = mongoose.Types.ObjectId;
 const user = new Schema({
-    userName: [{ type: String, Unique: true }],
-    password: [{ type: String, Unique: true }]
+    userName: { type: String, unique: true },
+    password: { type: String }
 });
-const contentType = ['image', 'audio', 'video', 'article'];
 const content = new Schema({
-    title: [{ type: String, unique: true }],
-    /*content:[{type:String,unique:true}],*/
-    userId: objectId,
-    link: [{ type: String, unique: true }],
-    /* type:[{type:String,enum:contentType}],*/
-    tags: [{ type: objectId, ref: 'tag' }]
+    title: String,
+    userId: { type: objectId, ref: "users" },
+    type: String,
+    link: String,
+    tags: [{ type: objectId, ref: 'tags' }]
 });
 const link = new Schema({
-    userId: objectId,
-    url: String
+    userId: { type: objectId, ref: "users", required: true, unique: true },
+    hash: String,
 });
 const tag = new Schema({
-    tag: [{ type: String, unique: true }],
-    creatorId: [{ type: objectId, unique: true }]
+    tag: { type: String, unique: true },
+    creatorId: { type: objectId, unique: true }
 });
 export const userModel = model('users', user);
 export const contentModel = mongoose.model('contents', content);
