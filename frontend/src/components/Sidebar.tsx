@@ -1,19 +1,19 @@
-import { SideBarItem } from "./sideBarItem.js";
+import { Logo } from "../icons/Logo.js";
 import { TwitterIcon } from "../icons/TwitterIcon";
-import { YoutubeIcon } from "../icons/YoutubeIcon.js";
-import { BrainIcon } from "../icons/BrainIcon.js";
+import { YoutubeIcon } from "../icons/YoutubeIcon";
+import { SidebarItem } from "./sideBarItem.js";
 
-
-export function SideBar(){
-    return<div className="p-4 h-screen bg-white border-r w-72 fixed">
-      <div className="flex pl-2.5 pb-4 font-medium items-center">
-            <div className="p-2 text-purple-700">
-            {<BrainIcon/>}</div>
-            Brainly
+export function Sidebar() {
+    return <div className="h-screen bg-white border-r w-72 fixed left-0 top-0 pl-6">
+        <div className="flex text-2xl pt-8 items-center">
+            <div className="pr-2 text-purple-600">
+                <Logo />
             </div>
-            <div className="pt-4 pl-4">
-       <SideBarItem text="Twitter" icon={<TwitterIcon/>} />
-       <SideBarItem text="Youtube" icon={<YoutubeIcon/>} />
-       </div>
+            Brainly
+        </div>
+        <div className="pt-8 pl-4">
+            <SidebarItem text="Twitter" icon={<TwitterIcon />} />
+            <SidebarItem text="Youtube" icon={<YoutubeIcon />} />
+        </div>
     </div>
 }

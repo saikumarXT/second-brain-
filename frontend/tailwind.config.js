@@ -8,6 +8,7 @@ export default {
     extend: {
       color:{
         gray:{
+        50:"rgba(225,225,225,0.5)",
         100:"#eeeeef",
         200:"e6e9ed",
         600:"#95989c"
@@ -17,6 +18,7 @@ export default {
           500:"#9492db",
           600:"#7164c0"
         }
+
       }
     },
   },

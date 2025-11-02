@@ -9,8 +9,8 @@ import { jwt_secretKey } from "./config.js";
 import { userMiddleware } from "./auth.js";
 import { random } from "./utils.js";
 await mongoose.connect("mongodb+srv://sss:HCFQZ3ciMniZrcKi@cluster0.3vp3tpw.mongodb.net/newbrain");
-app.use(cors());
 app.use(express.json());
+app.use(cors());
 app.post("/api/v1/signup", async (req, res) => {
     //zod , password-Hashing ,same username
     const { userName, password } = req.body;
@@ -34,8 +34,8 @@ app.post("/api/v1/signin", async (req, res) => {
     const { userName, password } = req.body;
     try {
         const existingUser = await userModel.findOne({
-            userName: userName,
-            password: password,
+            userName,
+            password,
         });
         if (existingUser) {
             const token = jwt.sign({ id: existingUser._id }, jwt_secretKey);
@@ -50,15 +50,14 @@ app.post("/api/v1/signin", async (req, res) => {
         });
     }
 });
-console.log("Registering /api/v1/content route...");
-console.log("userMiddleware:", userMiddleware);
 app.post("/api/v1/content", userMiddleware, async (req, res) => {
     const link = req.body.link;
     const type = req.body.type;
+    const title = req.body.title;
     const postContent = await contentModel.create({
         link,
         type,
-        title: req.body.title,
+        title,
         userId: req.userId,
         tags: [],
     });
